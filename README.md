@@ -2,6 +2,9 @@
 
 An interactive **E-Commerce Theme Customization Interface** built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS**. Store owners can customize storefront branding, colors, typography, navigation, hero banners, featured products, and footer content with an instantaneous, responsive live preview.
 
+- **Live Deployment**: [https://qubegrid-theme-studio-gilt.vercel.app](https://qubegrid-theme-studio-gilt.vercel.app)
+- **Repository**: [https://github.com/RafatAiub/Theme-Customization-Interface](https://github.com/RafatAiub/Theme-Customization-Interface)
+
 ---
 
 ## Key Features
