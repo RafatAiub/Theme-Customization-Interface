@@ -1,103 +1,139 @@
 # QubeGrid Theme Studio
 
-An interactive **E-Commerce Theme Customization Interface** built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS**. Store owners can customize storefront branding, colors, typography, navigation, hero banners, featured products, and footer content with an instantaneous, responsive live preview.
+An interactive **E-Commerce Theme Customization Interface** built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. Store owners can customize storefront branding, colors, typography, navigation, hero banners, featured products, and footer content with an instantaneous, responsive live preview.
 
 - **Live Deployment**: [https://qubegrid-theme-studio-gilt.vercel.app](https://qubegrid-theme-studio-gilt.vercel.app)
-- **Repository**: [https://github.com/RafatAiub/Theme-Customization-Interface](https://github.com/RafatAiub/Theme-Customization-Interface)
+- **GitHub Repository**: [https://github.com/RafatAiub/Theme-Customization-Interface](https://github.com/RafatAiub/Theme-Customization-Interface)
 
 ---
 
-## Key Features
-
-### Customization Dashboard
-- **Split-Pane Studio Layout**: Fixed customization inspector on the left paired with an interactive live storefront canvas on the right (plus a responsive switcher on tablet/mobile screens).
-- **5 Structured Customization Tabs**:
-  1. **General**: Store name, Primary color, Secondary color (with hex input, swatches & WCAG contrast badge), and Font selection across 5 Google Fonts (`Plus Jakarta Sans`, `Inter`, `Space Grotesk`, `Playfair Display`, `DM Sans`).
-  2. **Header**: Logo URL or local file upload, dynamic navigation menu item builder (add, edit, reorder, remove), and show/hide announcement bar with custom copy.
-  3. **Hero Section**: Toggle section visibility, heading, subheading, background image URL or local file upload, CTA button text, and CTA button URL.
-  4. **Featured Products**: Toggle section visibility, section heading, number of displayed products (1–8), and searchable visual product picker from a predefined 8-item catalog.
-  5. **Footer**: Brand description, social media links manager, and copyright text.
-
-### Live Storefront Preview
-- **Instant Zero-Refresh Updates**: Every setting updates the storefront in real time.
-- **Desktop & Mobile Viewport Modes**: Smooth animated transitions between full-width Desktop browser chrome and a `390px` Mobile device frame (including interactive mobile navigation drawer).
-- **Dynamic CSS Variables**: Primary/secondary colors and computed accessible contrast foregrounds are injected dynamically onto the storefront root via CSS custom properties (`--store-primary`, `--store-secondary`, `--store-primary-contrast`, `--store-secondary-contrast`, `--store-font-family`).
-- **Dynamic Section Visibility**: Disabled sections immediately unmount from the storefront preview.
-
-### Implemented Bonus Features
-- **Undo / Redo History**: Full immutable history stack (up to 40 steps) with toolbar buttons and keyboard shortcuts (`Ctrl/Cmd + Z`, `Ctrl/Cmd + Shift + Z`, `Ctrl/Cmd + Y`).
-- **Drag-and-Drop Section Reordering**: Reorder `Hero Section` and `Featured Products` via drag-and-drop (or quick swap/visibility controls) in the Storefront Layout Order bar.
-- **Local Image Upload Preview**: Select PNG/JPG/SVG/WebP files directly from disk via `FileReader` (no upload API required) with instant preview and `localStorage` persistence.
-- **Reusable Dynamic Form Renderer**: Declarative schema-driven `DynamicFormRenderer` maps strongly typed section schemas (`data/formSchemas.ts`) uniformly to text, color, image, toggle, range, selector, and list-builder controls.
-- **Smooth Preview Mode Transitions**: Hardware-accelerated CSS cubic-bezier transitions when switching between Desktop and Mobile viewports.
-- **Confirmation Dialogs**: Accessible modal confirmation before discarding unsaved draft changes or resetting the theme to defaults.
-- **Curated Presets & Local Storage**: Switch between 3 ready-made theme presets and persist drafts/snapshots locally in browser storage.
-
----
-
-## Setup Instructions
+## 1. Setup Instructions
 
 ### Prerequisites
-- Node.js `>= 20.19` (or `>= 22`)
-- `npm`
+- **Node.js**: `>= 20.19` (or `>= 22`)
+- **Package Manager**: `npm` (ships with Node.js)
 
-### Run Locally
+> No backend services, databases, or `.env` variables are required. All product catalog data is mocked locally and theme drafts persist in browser `localStorage`.
+
+### Clone & Run Locally
 
 ```bash
-# 1. Install dependencies
+# 1. Clone the repository
+git clone https://github.com/RafatAiub/Theme-Customization-Interface.git
+cd Theme-Customization-Interface
+
+# 2. Install dependencies
 npm install
 
-# 2. Start the development server
+# 3. Start the local development server
 npm run dev
-
-# 3. Open in your browser
-# http://localhost:3000
 ```
 
-### Production Build & Checks
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Verification & Production Build
 
 ```bash
+# TypeScript type-check
+npx tsc --noEmit
+
+# ESLint check
 npm run lint
+
+# Optimized production build & local server
 npm run build
 npm run start
 ```
 
+### Keyboard Shortcuts
+- `Ctrl + Z` / `Cmd + Z`: Undo last theme change (outside text inputs)
+- `Ctrl + Shift + Z` / `Ctrl + Y` / `Cmd + Shift + Z`: Redo
+
 ---
 
-## Component Architecture & State Management
+## 2. Features Overview
 
-### Directory Structure
+- **5-Tab Customization Panel**:
+  - **General**: Store name, Primary & Secondary color pickers (with hex input, quick swatches, and live WCAG contrast ratio badges), and 5 self-hosted Google Fonts (`Plus Jakarta Sans`, `Inter`, `Space Grotesk`, `Playfair Display`, `DM Sans`).
+  - **Header**: Logo URL or local file upload (`FileReader` preview), navigation menu builder (add, edit, reorder, remove), and announcement bar toggle + message.
+  - **Hero Section**: Visibility toggle, heading, subheading, background image URL or local upload, CTA text, and CTA URL.
+  - **Featured Products**: Visibility toggle, heading, product display count (`1–8`), and searchable visual product selector from an 8-item catalog.
+  - **Footer**: Brand description, social media links manager, and copyright line.
+- **Live Storefront Preview**:
+  - Zero-refresh instant updates via CSS custom properties (`--store-primary`, `--store-secondary`, `--store-primary-contrast`, `--store-secondary-contrast`, `--store-font-family`).
+  - Smooth transitions between **Desktop** browser chrome and a `390px` **Mobile** device frame (including an interactive mobile navigation drawer and internal scrolling).
+  - Disabled sections unmount immediately from the live preview.
+- **Bonus Capabilities**:
+  - 40-step **Undo / Redo** history stack.
+  - **Drag-and-drop** section reordering (`Hero Section` & `Featured Products`) in `SectionOrderBar`.
+  - Local image file selection with instant preview (`ImageUploadField`).
+  - Declarative schema-driven `DynamicFormRenderer`.
+  - Accessible confirmation modal (`ConfirmDialog`) before discarding unsaved edits or resetting to defaults.
+  - 3 curated one-click theme presets (`QubeGrid Atelier`, `Obsidian Studio`, `Botanical Craft`).
+
+---
+
+## 3. Component Architecture & State Management
+
+### Project Structure
 
 ```text
 app/
-  layout.tsx              # Loads 7 Next.js optimized Google Fonts & global metadata
-  globals.css             # Studio design tokens, canvas dot-grid & transition keyframes
-  page.tsx                # App Router entry rendering ThemeStudio
+  layout.tsx              # Loads Next.js Google Fonts & global metadata
+  globals.css             # Studio backdrop grid, custom scrollbars & keyframes
+  page.tsx                # App Router entry rendering <ThemeStudio />
 types/
-  theme.ts                # Core TypeScript interfaces (ThemeConfig, Product, FormFieldSchema)
+  theme.ts                # Interfaces: ThemeConfig, Product, SectionFormSchema, BaseFormField
 data/
-  mockProducts.ts         # Predefined 8-product e-commerce catalog
-  defaultTheme.ts         # Default configuration & 3 curated theme presets
-  formSchemas.ts          # Declarative UI schemas consumed by DynamicFormRenderer
+  mockProducts.ts         # Predefined 8-item catalog (MOCK_PRODUCTS)
+  defaultTheme.ts         # DEFAULT_THEME_CONFIG, FONT_OPTIONS, THEME_PRESETS
+  formSchemas.ts          # Declarative tab schemas (TAB_SCHEMAS)
 lib/
-  colorUtils.ts           # Hex normalization, WCAG contrast math, CSS variable builder
+  colorUtils.ts           # Hex normalization, WCAG contrast math & buildStoreThemeVariables()
 context/
-  ThemeContext.tsx        # Reducer-based state, undo/redo history & localStorage sync
+  ThemeContext.tsx        # ThemeProvider, useThemeStudio(), reducer history & localStorage sync
 components/
-  ui/                     # Reusable Icons and accessible ConfirmDialog
-  form/                   # DynamicFormRenderer + Color, Image, Nav, Social & Product fields
-  studio/                 # StudioHeader, SectionOrderBar (DnD), CustomizationPanel, ThemeStudio
-  preview/                # LivePreviewCanvas + StorefrontHeader, Hero, Products, Footer
+  ui/                     # Reusable SVG Icons & accessible ConfirmDialog
+  form/                   # DynamicFormRenderer + Color, Image, NavItems, SocialLinks & ProductSelector
+  studio/                 # ThemeStudio, StudioHeader, SectionOrderBar (DnD), CustomizationPanel
+  preview/                # LivePreviewCanvas + StorefrontHeader, Hero, Products & Footer
 ```
 
-### State Management Architecture
-1. **Centralized Reducer + History Stack (`context/ThemeContext.tsx`)**:
-   - Uses `useReducer` with an immutable `{ past, present, future, savedBaseline }` history structure.
-   - Every section edit (`UPDATE_SECTION`), layout reorder (`REORDER_SECTIONS`), or preset load (`APPLY_PRESET`) pushes the previous `present` snapshot onto `past` (capped at 40 entries) and clears `future`, enabling deterministic **Undo** and **Redo**.
-   - `savedBaseline` tracks the last explicitly saved state so `isDirty` can power the Discard confirmation flow independently from factory defaults.
-2. **Browser Persistence (`localStorage`)**:
-   - Hydration runs safely inside `useEffect` after mount (`HYDRATE` action) to avoid Next.js SSR/client mismatches, then automatically syncs live draft edits to `localStorage`.
-3. **Zero-Re-render CSS Token Injection (`lib/colorUtils.ts`)**:
-   - `buildStoreThemeVariables` converts `general.primaryColor`, `general.secondaryColor`, and `general.fontFamily` into CSS custom properties applied directly to the storefront root container, allowing instant theme shifts and automatic WCAG contrast foreground calculation (`--store-primary-contrast`, `--store-secondary-contrast`).
-4. **Schema-Driven Form Rendering (`components/form/DynamicFormRenderer.tsx`)**:
-   - Instead of duplicating form markup across 5 tabs, each tab provides a declarative `SectionFormSchema` and reads/writes directly through `updateSection(activeTab, { [key]: value })`.
+### Architecture & Data Flow
+
+```text
+  CustomizationPanel (TAB_SCHEMAS + DynamicFormRenderer)
+            │
+            │  updateSection(tabId, patch) / reorderSections(order)
+            ▼
+  ThemeContext (useReducer HistoryState: { past, present, future, savedBaseline, hasHydrated })
+            │
+            ├──► localStorage ("qubegrid.themeStudio.draft.v1" / ".saved.v1")
+            │
+            └──► LivePreviewCanvas
+                   ├── Injects CSS vars via buildStoreThemeVariables(theme.general)
+                   └── Renders Header → theme.sectionOrder[Hero | FeaturedProducts] → Footer
+```
+
+### How State Management Works
+
+1. **Centralized Reducer with Immutable Undo/Redo (`context/ThemeContext.tsx`)**
+   - `ThemeProvider` manages state via `themeHistoryReducer` over `{ past, present, future, savedBaseline, hasHydrated }`.
+   - Actions such as `UPDATE_SECTION`, `REORDER_SECTIONS`, and `APPLY_PRESET` pass through `pushHistory()`, which skips no-op edits, pushes the previous `present` snapshot onto `past` (capped at `MAX_HISTORY_STEPS = 40`), and clears `future`.
+   - `UNDO` and `REDO` shift snapshots cleanly between `past`, `present`, and `future`.
+
+2. **Draft vs. Saved Baseline (`isDirty` & Confirmation Guards)**
+   - `savedBaseline` tracks the last explicitly saved snapshot (`SAVE_BASELINE`), independent from `DEFAULT_THEME_CONFIG`.
+   - Comparing `present` to `savedBaseline` drives the `Unsaved` / `Saved` indicator and enables the **Discard** action, which prompts `ConfirmDialog` before dispatching `DISCARD_CHANGES` or `RESET_TO_DEFAULTS`.
+
+3. **SSR-Safe Hydration & Browser Persistence**
+   - Initial render uses `DEFAULT_THEME_CONFIG` so SSR and initial client hydration match with zero flicker.
+   - On mount, `useEffect` reads `localStorage` (`qubegrid.themeStudio.saved.v1` and `qubegrid.themeStudio.draft.v1`), merges safely with defaults via `mergeWithDefaults()`, and dispatches a single atomic `HYDRATE` action (`hasHydrated: true`) before subsequent draft edits auto-sync back to `localStorage`.
+
+4. **Schema-Driven Form Rendering (`components/form/DynamicFormRenderer.tsx`)**
+   - Rather than hardcoding separate form layouts per tab, each of the 5 tabs passes its `SectionFormSchema` from `data/formSchemas.ts` and the corresponding slice `theme[activeTab]` into `DynamicFormRenderer`.
+   - Field controls (`color`, `image`, `toggle`, `number`, `select`, `nav-items`, `social-links`, `product-picker`) share one controlled `onChange(key, value)` contract, making new sections or fields purely declarative.
+
+5. **Dynamic CSS Tokens & Viewport Isolation (`lib/colorUtils.ts` & `LivePreviewCanvas.tsx`)**
+   - `buildStoreThemeVariables()` computes `--store-primary`, `--store-secondary`, WCAG-calculated `--store-primary-contrast` / `--store-secondary-contrast`, soft tint variables, and `--store-font-family` and injects them onto `#top` inside `LivePreviewCanvas`.
+   - Storefront components accept an explicit `isMobile` prop derived from `previewMode` (`"desktop" | "mobile"`), so mobile drawer behavior and responsive grids match the simulated viewport frame regardless of the outer browser window size.
