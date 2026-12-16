@@ -247,7 +247,11 @@ export function StudioHeader({
         <button
           type="button"
           onClick={saveChanges}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-indigo-600 active:scale-[0.98]"
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-all active:scale-[0.98] ${
+            isDirty
+              ? "bg-indigo-600 hover:bg-indigo-700"
+              : "bg-slate-900 hover:bg-indigo-600"
+          }`}
         >
           <SaveIcon size={13} />
           <span>Save</span>

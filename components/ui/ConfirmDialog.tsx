@@ -89,8 +89,9 @@ export function ConfirmDialog({
         <div className="mt-6 flex items-center justify-end gap-2.5">
           <button
             type="button"
+            autoFocus
             onClick={onCancel}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
           >
             {cancelLabel}
           </button>

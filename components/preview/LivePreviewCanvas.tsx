@@ -33,6 +33,10 @@ export function LivePreviewCanvas() {
     "Plus Jakarta Sans";
 
   const handleLinkClick = (label: string, url: string) => {
+    if (url.startsWith("#") && url.length > 1) {
+      const targetEl = document.getElementById(url.slice(1));
+      targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     showToast(`Preview link: "${label}" (${url || "#"})`);
   };
 
