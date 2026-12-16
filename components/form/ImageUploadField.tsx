@@ -21,6 +21,13 @@ export function ImageUploadField({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [previewFailed, setPreviewFailed] = useState(false);
+  const [prevValue, setPrevValue] = useState(value);
+
+  if (prevValue !== value) {
+    setPrevValue(value);
+    setPreviewFailed(false);
+    setUploadError(null);
+  }
 
   const handleFileChange = (file: File | undefined) => {
     if (!file) return;

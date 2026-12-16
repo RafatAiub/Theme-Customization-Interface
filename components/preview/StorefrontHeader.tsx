@@ -38,7 +38,7 @@ export function StorefrontHeader({
       <button
         type="button"
         onClick={onEditSection}
-        className="pointer-events-none absolute right-3 top-2 z-20 rounded-md bg-slate-900/85 px-2 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover/section:pointer-events-auto group-hover/section:opacity-100"
+        className="pointer-events-none absolute bottom-1.5 right-3 z-20 rounded-md bg-slate-900/85 px-2 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover/section:pointer-events-auto group-hover/section:opacity-100"
       >
         Edit Header
       </button>
