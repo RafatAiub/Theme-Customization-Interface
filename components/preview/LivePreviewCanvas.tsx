@@ -77,10 +77,10 @@ export function LivePreviewCanvas() {
   return (
     <main
       aria-label="Live storefront preview"
-      className="studio-canvas-grid studio-scroll relative flex flex-1 flex-col items-center overflow-y-auto px-3 py-5 sm:px-6 sm:py-7"
+      className="studio-canvas-grid relative flex h-full min-h-0 flex-1 flex-col items-center overflow-hidden px-3 pb-16 pt-4 sm:px-6 sm:pt-5 lg:pb-5"
     >
       {/* Subtle Live Token Telemetry Bar */}
-      <div className="mb-4 flex w-full max-w-[1140px] flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-500">
+      <div className="mb-3 flex w-full max-w-[1140px] shrink-0 flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-500">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 font-medium text-slate-700 shadow-2xs ring-1 ring-slate-200/80">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
@@ -108,21 +108,21 @@ export function LivePreviewCanvas() {
 
       {/* Animated Browser / Device Viewport Frame */}
       <div
-        className={`w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`flex min-h-0 w-full flex-1 flex-col overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isMobile
-            ? "max-w-[398px] rounded-[42px] border-[8px] border-slate-900 bg-slate-900 p-1 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.38)]"
+            ? "max-h-[780px] max-w-[398px] rounded-[42px] border-[8px] border-slate-900 bg-slate-900 p-1 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.38)]"
             : "max-w-[1140px] rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.14)]"
         }`}
       >
         {/* Device / Browser Chrome Top */}
         {isMobile ? (
-          <div className="flex items-center justify-between rounded-t-[32px] bg-white px-6 pb-2 pt-3 text-[11px] font-semibold text-slate-900">
+          <div className="flex shrink-0 items-center justify-between rounded-t-[32px] border-b border-slate-100 bg-white px-6 pb-2 pt-3 text-[11px] font-semibold text-slate-900">
             <span>9:41</span>
             <div className="h-4 w-24 rounded-full bg-slate-900" />
             <span className="font-mono text-[10px] text-slate-500">5G</span>
           </div>
         ) : (
-          <div className="flex items-center justify-between gap-4 rounded-t-2xl border-b border-slate-200/80 bg-slate-50/90 px-4 py-2.5">
+          <div className="flex shrink-0 items-center justify-between gap-4 rounded-t-2xl border-b border-slate-200/80 bg-slate-50/90 px-4 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -142,15 +142,15 @@ export function LivePreviewCanvas() {
           </div>
         )}
 
-        {/* Storefront Root with Injected CSS Custom Properties */}
+        {/* Storefront Root with Injected CSS Custom Properties (internally scrollable) */}
         <div
           id="top"
           style={{
             ...themeStyle,
             fontFamily: "var(--store-font-family)",
           }}
-          className={`overflow-hidden bg-white text-slate-900 transition-all duration-300 ${
-            isMobile ? "rounded-b-[32px]" : "rounded-b-2xl"
+          className={`studio-scroll min-h-0 flex-1 overflow-y-auto bg-white text-slate-900 transition-all duration-300 ${
+            isMobile ? "" : "rounded-b-2xl"
           }`}
         >
           <StorefrontHeader
@@ -199,6 +199,13 @@ export function LivePreviewCanvas() {
             onLinkClick={handleLinkClick}
           />
         </div>
+
+        {/* Mobile Device Home Indicator */}
+        {isMobile && (
+          <div className="flex shrink-0 items-center justify-center rounded-b-[32px] border-t border-slate-100 bg-white py-2">
+            <div className="h-1 w-28 rounded-full bg-slate-900/20" />
+          </div>
+        )}
       </div>
     </main>
   );

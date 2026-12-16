@@ -46,7 +46,7 @@ function ThemeStudioWorkspace() {
         <div
           className={`${
             mobilePane === "preview" ? "flex" : "hidden"
-          } min-w-0 flex-1 lg:flex`}
+          } h-full min-h-0 min-w-0 flex-1 lg:flex`}
         >
           <LivePreviewCanvas />
         </div>
