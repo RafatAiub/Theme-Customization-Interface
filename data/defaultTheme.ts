@@ -62,7 +62,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
     heading: "Objects crafted for intentional living.",
     subheading:
       "Explore architectural lighting, tactile desk tools, and small-batch homeware designed to elevate your daily rituals.",
-    backgroundImageUrl: "/images/hero-atelier.svg",
+    backgroundImageUrl: "/images/hero-atelier.jpg",
     buttonText: "Explore Collection",
     buttonUrl: "#featured-products",
   },
@@ -138,7 +138,7 @@ export const THEME_PRESETS: ThemePreset[] = [
         heading: "Precision hardware for creative desks.",
         subheading:
           "Engineered acoustic instruments, CNC peripherals, and matte black tools built without compromise.",
-        backgroundImageUrl: "/images/hero-obsidian.svg",
+        backgroundImageUrl: "/images/hero-obsidian.jpg",
         buttonText: "Shop Drop 04",
       },
       featuredProducts: {

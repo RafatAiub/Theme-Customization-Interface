@@ -153,11 +153,26 @@ function themeHistoryReducer(
   }
 }
 
+function migrateHeroAssetPath(url: string | undefined): string | undefined {
+  if (url === "/images/hero-atelier.svg") return "/images/hero-atelier.jpg";
+  if (url === "/images/hero-obsidian.svg") return "/images/hero-obsidian.jpg";
+  return url;
+}
+
 function mergeWithDefaults(parsed: Partial<ThemeConfig>): ThemeConfig {
+  const heroParsed = parsed.hero
+    ? {
+        ...parsed.hero,
+        backgroundImageUrl:
+          migrateHeroAssetPath(parsed.hero.backgroundImageUrl) ??
+          DEFAULT_THEME_CONFIG.hero.backgroundImageUrl,
+      }
+    : {};
+
   return {
     general: { ...DEFAULT_THEME_CONFIG.general, ...(parsed.general ?? {}) },
     header: { ...DEFAULT_THEME_CONFIG.header, ...(parsed.header ?? {}) },
-    hero: { ...DEFAULT_THEME_CONFIG.hero, ...(parsed.hero ?? {}) },
+    hero: { ...DEFAULT_THEME_CONFIG.hero, ...heroParsed },
     featuredProducts: {
       ...DEFAULT_THEME_CONFIG.featuredProducts,
       ...(parsed.featuredProducts ?? {}),

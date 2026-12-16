@@ -9,7 +9,7 @@ export const MOCK_PRODUCTS: Product[] = [
     originalPrice: 229,
     badge: "Bestseller",
     rating: 4.9,
-    imageUrl: "/images/products/desk-lamp.svg",
+    imageUrl: "/images/products/desk-lamp.jpg",
     description: "Machined aluminum dome lamp with warm dimming diffuser.",
   },
   {
@@ -19,7 +19,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 78,
     badge: "New Drop",
     rating: 4.8,
-    imageUrl: "/images/products/ceramic-pour.svg",
+    imageUrl: "/images/products/ceramic-pour.jpg",
     description: "Hand-glazed stoneware brewer with solid walnut collar.",
   },
   {
@@ -30,7 +30,7 @@ export const MOCK_PRODUCTS: Product[] = [
     originalPrice: 390,
     badge: "Limited",
     rating: 4.9,
-    imageUrl: "/images/products/acoustic-speaker.svg",
+    imageUrl: "/images/products/acoustic-speaker.jpg",
     description: "Room-filling spatial acoustics in an anodized chassis.",
   },
   {
@@ -39,7 +39,7 @@ export const MOCK_PRODUCTS: Product[] = [
     category: "Carry",
     price: 265,
     rating: 4.7,
-    imageUrl: "/images/products/leather-tote.svg",
+    imageUrl: "/images/products/leather-tote.jpg",
     description: "Full-grain vegetable-tanned leather everyday work tote.",
   },
   {
@@ -49,7 +49,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 215,
     badge: "Staff Pick",
     rating: 5.0,
-    imageUrl: "/images/products/mech-keyboard.svg",
+    imageUrl: "/images/products/mech-keyboard.jpg",
     description: "Gasket-mounted CNC wireless mechanical keyboard.",
   },
   {
@@ -59,7 +59,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 420,
     originalPrice: 480,
     rating: 4.8,
-    imageUrl: "/images/products/chrono-watch.svg",
+    imageUrl: "/images/products/chrono-watch.jpg",
     description: "Sapphire crystal automatic timepiece with matte dial.",
   },
   {
@@ -68,7 +68,7 @@ export const MOCK_PRODUCTS: Product[] = [
     category: "Home",
     price: 112,
     rating: 4.6,
-    imageUrl: "/images/products/linen-throw.svg",
+    imageUrl: "/images/products/linen-throw.jpg",
     description: "Stonewashed Belgian flax throw with knotted fringe.",
   },
   {
@@ -78,7 +78,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 64,
     badge: "Gift Idea",
     rating: 4.9,
-    imageUrl: "/images/products/espresso-set.svg",
+    imageUrl: "/images/products/espresso-set.jpg",
     description: "Double-fired porcelain espresso cups with matching saucers.",
   },
 ];

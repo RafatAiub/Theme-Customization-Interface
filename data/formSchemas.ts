@@ -123,7 +123,7 @@ export const HERO_SCHEMA: SectionFormSchema = {
       key: "backgroundImageUrl",
       label: "Background Image",
       type: "image",
-      placeholder: "/images/hero-atelier.svg or https://...",
+      placeholder: "/images/hero-atelier.jpg or https://...",
       description: "Enter an image URL or select a local image for instant preview.",
     },
     {
